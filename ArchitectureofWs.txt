@@ -1,0 +1,60 @@
+Life Cycle of Web Socket
+
+1. Handshake
+2. Open Connection
+3. Two Way Communication
+4. Close Connection
+
+WebSocket works like a continuous conversation channel between client and server. Unlike normal HTTP (request → response → done), WebSocket keeps the connection alive.
+
+Architecture of Web Socket is as follows:
+
+1. Handshake (Connection Setup): 
+
+    => const socket = newWebSoclet("ws://localhost:8080"); -> yesle chai req pathaunxa serveer lai ani if yes or ok we can set vanyo vani 101 http response aaunxa ani websocket le http lai hatayerw kaam ma aaunxa else fail vayerw http nai run hunxa
+
+
+This is the starting phase.
+	•	Client sends an HTTP request asking the server to upgrade to WebSocket.
+	•	Server agrees and returns an HTTP 101 Switching Protocols response.
+	•	After this, HTTP is no longer used  WebSocket protocol takes over.
+
+2. Open Connection (Connection Established)
+
+Now the WebSocket tunnel is active.
+	•	A persistent TCP connection is created.
+	•	No need to reconnect for every message.
+	•	Both sides stay connected.
+
+3. Two-Way Communication (Full Duplex Data Flow)
+
+This is the main advantage of WebSocket.
+	•	Client and server can send messages anytime.
+	•	No waiting for request/response cycles.
+	•	Very fast and efficient.
+
+Examples:
+	•	Chat apps
+	•	Live notifications
+	•	Real-time games
+	•	Stock price updates
+
+4. Close Connection (Termination Phase)
+
+When communication is done:
+	•	Either side sends a close frame.
+	•	Connection is cleanly terminated.
+	•	Resources are released.
+
+
+WebSocket life cycle can be compared to a train journey:
+	1.	Handshake → Like booking a train ticket. You first request permission before travelling.
+	2.	Open Connection → Like boarding the train. The journey officially begins once you are inside.
+	3.	Two-Way Communication → Like interacting during the journey. Passengers can communicate freely while travelling.
+	4.	Close Connection → Like getting off the train. The journey ends and everything is completed.
+
+
+
+    Ping Pong ==> in production to check weather client is active or not just to get rid of ghost connections.
+
+    backpressure: 

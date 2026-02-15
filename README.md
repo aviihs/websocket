@@ -135,3 +135,5 @@ socket.on("message", (data) => {
 ## Final Summary
 
 **WebSocket enables real-time, continuous, two-way communication between client and server**, making it ideal for applications that require instant data exchange.
+
+
